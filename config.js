@@ -5,7 +5,7 @@
 window.GF_TOWER_CONFIG = {
   // 1) Pega aquí la URL /exec de tu implementación Web App de Codigo.gs v2.2.1
   //    Si la dejas vacía (''), la plataforma permite probar el Modo Demo RH offline.
-  API_URL: 'https://docs.google.com/spreadsheets/d/1hFTVMIIwPKAdSW_qQPAnW6l61MQWRBe8YJ9pbISC-rY/edit?gid=1942623448#gid=1942623448',
+  API_URL: 'https://script.google.com/macros/s/AKfycbz8GzGTCPaxhlwWQlcjp3zdYLqiksqoorVH9I9_EU6LcqspVSuj8g6r9m2y8IxRjy6M/exec',
 
   // 2) Enlace a tu Repo 1 (Escaparate Público) para navegación cruzada
   STUDIO_URL: 'https://aideeitzai.github.io/garynfurf-studio/',
