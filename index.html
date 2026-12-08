@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GarynFurf · Control Tower Agéntica &amp; Motor de Procesos COFEPRIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Grenze+Gotisch:wght@700;900&family=JetBrains+Mono:wght@500;700&family=Ma+Shan+Zheng&family=Montserrat:wght@400;600;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+  <link rel="stylesheet" href="css/tower-theme.css" />
+</head>
+<body>
+
+<!-- ======================================================================= -->
+<!-- PANTALLA 1 · GATEWAY DE SEGURIDAD RBAC (ADMIN REAL vs DEMO PORTAFOLIO)  -->
+<!-- ======================================================================= -->
+<section id="viewAuth" class="auth-overlay">
+  <div class="card auth-box">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:10px;">
+        <span class="cn-seal">凤</span>
+        <span style="font-family:var(--font-logo);font-size:38px;color:var(--bone);">GarynFurf</span>
+      </div>
+      <div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--arcane-gold);font-weight:800;">
+        CONTROL TOWER AGÉNTICA · UCA v2.2 · PRY-IA-TECH-002
+      </div>
+      <p style="font-size:12px;color:var(--silver);margin-top:6px;">
+        Arquitectura Empresarial, Finanzas 3x, 6 Agentes Art IA &amp; Motor de Procesos COFEPRIS
+      </p>
+    </div>
+
+    <div class="auth-tabs">
+      <button id="tabBtnAdmin" class="auth-tab active" type="button">🛡️ Acceso ADMIN</button>
+      <button id="tabBtnDemo" class="auth-tab" type="button">🎯 Demo Portafolio / RH</button>
+    </div>
+
+    <div id="authAlert" class="alert hidden"></div>
+
+    <!-- Formulario ADMIN -->
+    <form id="formAdminLogin">
+      <div class="form-group">
+        <label class="form-label" for="admUser">Usuario Administrador</label>
+        <input id="admUser" class="gf-input" type="text" placeholder="aidee_admin" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="admPass">Contraseña (SHA-256)</label>
+        <input id="admPass" class="gf-input" type="password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <button id="btnAdminSubmit" type="submit" class="btn btn-scarlett" style="width:100%;">
+        🔐 Ingresar a Control Tower (LIVE)
+      </button>
+      <p style="font-size:11px;color:var(--silver-muted);margin-top:12px;text-align:center;">
+        Control total de lectura, escritura, VoBo oficial y eliminación exclusiva para perfil <strong>ADMIN</strong>.
+      </p>
+    </form>
+
+    <!-- Formulario DEMO RH -->
+    <form id="formDemoLogin" class="hidden">
+      <div class="alert alert-ok" style="margin-bottom:14px;">
+        <strong>Modo Evaluación / Portafolio (Sandbox 100% Ficticio):</strong><br/>
+        Explora la Control Tower, la consola de 6 Agentes IA y el Motor de Procesos COFEPRIS con datos de muestra, sin exponer datos privados reales.
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="demoName">Tu Nombre (Reclutador / Invitado)</label>
+        <input id="demoName" class="gf-input" type="text" placeholder="Ej. Ana López — Talent Acquisition" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="demoCompany">Empresa / Organización</label>
+        <input id="demoCompany" class="gf-input" type="text" placeholder="Ej. Tech Corp / Evaluación Portafolio" required />
+      </div>
+      <button id="btnDemoSubmit" type="submit" class="btn btn-gold" style="width:100%;">
+        🚀 Entrar al Demo Interactivo (RH)
+      </button>
+    </form>
+
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--ink-border);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--silver-muted);">
+      <a id="linkStudioAuth" href="#" target="_blank" rel="noopener" style="color:var(--arcane-gold);text-decoration:none;font-weight:700;">← Ir a Escaparate Público (Repo 1)</a>
+      <span>AI-PEPITO · ECO-TECH</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- PANTALLA 2 · APLICACIÓN CONTROL TOWER (8 MÓDULOS)                       -->
+<!-- ======================================================================= -->
+<div id="viewApp" class="app-shell hidden">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="cn-seal">凤</span>
+      <div>
+        <div class="brand-title">GarynFurf</div>
+        <div class="brand-sub">Control Tower · UCA v2.2</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-section-lbl">Dirección</div>
+      <button class="nav-item active" data-mod="tower">📊 Resumen Ejecutivo</button>
+      <button class="nav-item" data-mod="crm">👥 CRM &amp; Proyectos 360°</button>
+      <button class="nav-item" data-mod="agenda">📅 Agenda &amp; Sesiones 6h</button>
+      <button class="nav-item" data-mod="finanzas">💰 Finanzas 3x &amp; Inventario</button>
+
+      <div class="nav-section-lbl">IA &amp; Procesos</div>
+      <button class="nav-item" data-mod="agentes">🤖 Consola Agentes IA</button>
+      <button class="nav-item" data-mod="procesos">🗺️ Motor Procesos COFEPRIS</button>
+
+      <div class="nav-section-lbl">Gobernanza</div>
+      <button class="nav-item" data-mod="docs">📚 Docs &amp; Diccionario</button>
+      <button class="nav-item" data-mod="seguridad">🛡️ Seguridad RBAC &amp; Logs</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div id="sideUser" style="color:var(--bone);font-weight:700;margin-bottom:4px;">—</div>
+      <div id="sideRole" style="margin-bottom:10px;">—</div>
+      <a id="linkStudioSide" href="#" target="_blank" rel="noopener" class="btn btn-ghost btn-xs" style="width:100%;margin-bottom:6px;">🌐 Escaparate Repo 1</a>
+      <button id="btnLogout" class="btn btn-danger btn-xs" style="width:100%;">Cerrar Sesión</button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="main-col">
+    <!-- Banner Demo RH (solo visible en modo DEMO_RH) -->
+    <div id="demoBanner" class="demo-banner hidden">
+      <div>
+        <span class="badge badge-gold">MODO DEMO PORTAFOLIO · RH</span>
+        <span style="margin-left:8px;">Visualizando datos <strong>100% sintéticos</strong>. El VoBo se simula en memoria y el CRUD destructivo está bloqueado por RBAC.</span>
+      </div>
+      <span id="demoSyncBadge" class="mono" style="font-size:11px;color:var(--arcane-gold);"></span>
+    </div>
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div>
+        <span id="topModeBadge" class="badge badge-scarlett">LIVE</span>
+        <span id="topSyncStatus" class="mono" style="font-size:11px;color:var(--silver);margin-left:8px;">Sincronizado</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="btnRefresh" class="btn btn-ghost btn-sm" type="button">🔄 Sincronizar</button>
+        <button onclick="window.print()" class="btn btn-ghost btn-sm no-print" type="button">🖨️ PDF</button>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <!-- ── MÓDULO 1: TOWER ── -->
+      <section id="mod-tower" class="mod-pane">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker"><span class="cn">总 · 览</span> RESUMEN EJECUTIVO · PRY-IA-TECH-002</div>
+            <h1 class="page-title">Control Tower GarynFurf</h1>
+          </div>
+          <div style="font-size:11.5px;color:var(--silver);">Regla 3x Material · Tope 6 Fechas/Mes · Control Sanitario COFEPRIS</div>
+        </div>
+        <div id="towerKpis" class="kpi-grid"></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-family:var(--font-display);font-size:22px;margin-bottom:14px;">🔥 Pipeline Cotizado vs. Anticipo 30%</h3>
+            <div id="chartPipeline"></div>
+          </div>
+          <div class="card">
+            <h3 style="font-family:var(--font-display);font-size:22px;margin-bottom:14px;">⚠️ Pasos Operativos vs. Puntos Críticos COFEPRIS</h3>
+            <div id="chartProcesos"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <h3 style="font-family:var(--font-display);font-size:22px;">💎 Termómetro Contable · Piso Material (1x) → Meta (3x)</h3>
+            <span id="tower3xBadge" class="badge badge-gold">Calculando...</span>
+          </div>
+          <div id="tower3xGauge"></div>
+        </div>
+      </section>
+
+      <!-- ── MÓDULO 2: CRM & PROYECTOS ── -->
+      <section id="mod-crm" class="mod-pane hidden">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker"><span class="cn">客 · 艺</span> CRM PRIVADO &amp; FLUJO CREATIVO 4 FASES</div>
+            <h1 class="page-title">Clientes &amp; Proyectos 360°</h1>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="crmSearch" class="gf-input" style="width:220px;" type="text" placeholder="Buscar cliente o proyecto..." />
+            <button id="btnAddCliente" class="btn btn-scarlett btn-sm admin-only">+ Nuevo Cliente</button>
+            <button id="btnAddProyecto" class="btn btn-gold btn-sm admin-only">+ Nuevo Proyecto</button>
+          </div>
+        </div>
+        <div id="crmClientesGrid" class="grid-2"></div>
+        <h2 style="font-family:var(--font-display);font-size:26px;margin:22px 0 12px;">Catálogo de Proyectos / Piezas</h2>
+        <div class="table-wrap"><table class="gf-table" id="tblProyectos"></table></div>
+      </section>
+
+      <!-- ── MÓDULO 3: AGENDA & SESIONES 6 HRS ── -->
+      <section id="mod-agenda" class="mod-pane hidden">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker"><span class="cn">日 · 期</span> FINES DE SEMANA · BLOQUES MÁX. 6 HRS</div>
+            <h1 class="page-title">Agenda &amp; Sesiones</h1>
+          </div>
+          <button id="btnAddSesion" class="btn btn-scarlett btn-sm admin-only">+ Nueva Sesión</button>
+        </div>
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+            <h3 style="font-family:var(--font-display);font-size:22px;">Disponibilidad de Fines de Semana</h3>
+            <div id="agendaMonthTabs" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+          <div id="agendaDispGrid" class="grid-3"></div>
+        </div>
+        <h2 style="font-family:var(--font-display);font-size:26px;margin-bottom:12px;">Bitácora de Sesiones y Cobranza (30% / 70%)</h2>
+        <div class="table-wrap"><table class="gf-table" id="tblSesiones"></table></div>
+      </section>
+
+      <!-- ── MÓDULO 4: CONTABILIDAD 3x & INVENTARIO COFEPRIS ── -->
+      <section id="mod-finanzas" class="mod-pane hidden">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker"><span class="cn">财 · 库</span> CONTABILIDAD EMPRESARIAL &amp; TRAZABILIDAD COFEPRIS</div>
+            <h1 class="page-title">Finanzas 3x &amp; Inventario</h1>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="finFilterTipo" class="gf-select" style="width:150px;">
+              <option value="">Todos</option>
+              <option value="Ingreso">Solo Ingresos</option>
+              <option value="Egreso">Solo Egresos</option>
+            </select>
+            <button id="btnAddMov" class="btn btn-scarlett btn-sm admin-only">+ Registrar Movimiento</button>
+          </div>
+        </div>
+        <div id="finKpis" class="kpi-grid"></div>
+        <h2 style="font-family:var(--font-display);font-size:24px;margin-bottom:10px;">Libro Contable (BIT_Finanzas)</h2>
+        <div class="table-wrap" style="margin-bottom:24px;"><table class="gf-table" id="tblFinanzas"></table></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px;">
+          <h2 style="font-family:var(--font-display);font-size:24px;">Inventario de Insumos, Lotes &amp; Caducidades (COFEPRIS)</h2>
+          <span id="invAlertCount" class="badge badge-warn"></span>
+        </div>
+        <div class="table-wrap"><table class="gf-table" id="tblInventario"></table></div>
+      </section>
+
+      <!-- ── MÓDULO 5: CONSOLA DE AGENTES ART IA ── -->
+      <section id="mod-agentes" class="mod-pane hidden">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker"><span class="cn">智 · 术</span> EMPRESA 100% AGÉNTICA · 6 ROLES IA</div>
+            <h1 class="page-title">Consola de Agentes Art IA</h1>
+          </div>
+        </div>
+
+        <!-- Ensamblador Dinámico de Prompts -->
+        <div class="card" style="margin-bottom:22px;border-color:rgba(201,166,107,0.45);">
+          <h3 style="font-family:var(--font-display);font-size:24px;margin-bottom:12px;">⚡ Ensamblador Dinámico de Prompts (UCA → Agente)</h3>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div>
+              <label class="form-label" for="selAgentPrompt">1. Selecciona el Agente IA</label>
+              <select id="selAgentPrompt" class="gf-select"></select>
+            </div>
+            <div>
+              <label class="form-label" for="selContextProject">2. Contexto de Cliente / Proyecto</label>
+              <select id="selContextProject" class="gf-select"></select>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:8px;">
+              <button id="btnBuildPrompt" class="btn btn-scarlett btn-sm" style="flex:1;">⚡ Ensamblar</button>
+              <button id="btnCopyPrompt" class="btn btn-gold btn-sm">📋 Copiar</button>
+            </div>
+          </div>
+          <textarea id="txtPromptOutput" class="prompt-box" readonly></textarea>
+        </div>
+
+        <div id="agentesGrid" class="grid-2"></div>
+      </section>
+
+      <!-- ── MÓDULO 6: MOTOR DE PROCESOS & COFEPRIS (4 SUB-VISTAS) ── -->
+      <section id="mod-procesos" class="mod-pane hidden">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker"><span class="cn">道 · 规</span> ARQUITECTURA DE PROCESOS · CONTROL SANITARIO COFEPRIS</div>
+            <h1 class="page-title">Motor de Procesos &amp; RACI Agéntico</h1>
+          </div>
+          <div id="procStatsPills" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        </div>
+
+        <div class="subtabs no-print">
+          <button class="subtab-btn active" data-ptab="master">🗺️ Master Map (Global)</button>
+          <button class="subtab-btn" data-ptab="swim">🟦 Diagrama de Pasos (Swimlanes)</button>
+          <button class="subtab-btn" data-ptab="sim">🔀 Simulador Rutas &amp; Excepciones</button>
+          <button class="subtab-btn" data-ptab="jer">🌳 Jerarquía, VoBo &amp; Journey IA</button>
+        </div>
+
+        <!-- Sub-vista A: Master Map -->
+        <div id="ptab-master" class="ptab-pane">
+          <div class="card" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <select id="mmFilterArea" class="gf-select" style="width:210px;"><option value="">Todas las áreas</option></select>
+              <select id="mmFilterCrit" class="gf-select" style="width:170px;">
+                <option value="">Todos los procesos</option>
+                <option value="si">Solo con ⚠ COFEPRIS/Legal</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="btn btn-ghost btn-xs" onclick="window.GFProc.masterZoom(0.2)">＋ Zoom</button>
+              <button class="btn btn-ghost btn-xs" onclick="window.GFProc.masterZoom(-0.2)">－ Zoom</button>
+              <button class="btn btn-ghost btn-xs" onclick="window.GFProc.masterZoom('reset')">⟲ 100%</button>
+              <span id="mmZoomLabel" class="mono" style="font-size:11px;color:var(--silver);margin-left:4px;">100%</span>
+            </div>
+          </div>
+          <div id="mmCanvas" class="mermaid-stage">
+            <div id="mmInner" class="mermaid-inner"><div id="mmSvg"></div></div>
+          </div>
+        </div>
+
+        <!-- Sub-vista B: Swimlanes -->
+        <div id="ptab-swim" class="ptab-pane hidden">
+          <div class="card no-print" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <select id="swimProcSel" class="gf-select" style="min-width:290px;"></select>
+              <select id="swimModeSel" class="gf-select" style="width:220px;">
+                <option value="area">🏢 Agrupar por: Área Funcional</option>
+                <option value="actor">🤖 Agrupar por: Actor / Agente IA</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-ghost btn-xs" onclick="window.GFProc.swimZoom(0.15)">＋</button>
+              <button class="btn btn-ghost btn-xs" onclick="window.GFProc.swimZoom(-0.15)">－</button>
+              <button class="btn btn-ghost btn-xs" onclick="window.GFProc.swimZoom('reset')">⟲</button>
+            </div>
+          </div>
+          <div id="swimWrap" class="swim-wrap">
+            <div id="swimInner" class="swim-inner">
+              <svg id="swimSvg" class="swim-svg"></svg>
+              <div id="swimGrid" class="swim-grid"></div>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-top:16px;"><table class="gf-table" id="tblSwimDetail"></table></div>
+        </div>
+
+        <!-- Sub-vista C: Simulador Rutas & Excepciones -->
+        <div id="ptab-sim" class="ptab-pane hidden">
+          <div class="card no-print" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <select id="simProcSel" class="gf-select" style="min-width:300px;max-width:520px;"></select>
+            <div style="display:flex;gap:8px;">
+              <button id="btnSimStart" class="btn btn-scarlett btn-sm" onclick="window.GFProc.startSim()">🚀 Iniciar Simulación</button>
+              <button id="btnSimReset" class="btn btn-ghost btn-sm hidden" onclick="window.GFProc.resetSim()">🔄 Reiniciar</button>
+            </div>
+          </div>
+          <div id="simTrace" class="card hidden" style="margin-bottom:12px;padding:10px 14px;font-family:var(--font-mono);font-size:11px;"></div>
+          <div id="simBanner" class="alert hidden"></div>
+          <div id="simCards"></div>
+        </div>
+
+        <!-- Sub-vista D: Jerarquía + VoBo en Línea + Journey por Actor IA -->
+        <div id="ptab-jer" class="ptab-pane hidden">
+          <div class="grid-2" style="grid-template-columns: 1.55fr 1fr; align-items:start;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                <h3 style="font-family:var(--font-display);font-size:24px;">🌳 Árbol de Procesos, Documentos &amp; VoBo</h3>
+                <input id="jerSearch" class="gf-input" style="width:220px;" type="text" placeholder="Filtrar paso, doc o actor..." />
+              </div>
+              <div id="jerTree"></div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+                <h3 style="font-family:var(--font-display);font-size:22px;">🤖 Journey por Actor IA</h3>
+                <button class="btn btn-gold btn-xs" onclick="window.GFProc.exportActorCSV()">⬇️ CSV</button>
+              </div>
+              <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <select id="journeyActorSel" class="gf-select" style="flex:1;"></select>
+                <select id="journeyRaciSel" class="gf-select" style="width:90px;">
+                  <option value="">Todos</option>
+                  <option value="R">R</option>
+                  <option value="A">A</option>
+                  <option value="C">C</option>
+                  <option value="I">I</option>
+                </select>
+              </div>
+              <div id="journeyKpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;"></div>
+              <div id="journeyTimeline" style="max-height:540px;overflow-y:auto;padding-right:4px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── MÓDULO 7: DOCS & DICCIONARIO ── -->
+      <section id="mod-docs" class="mod-pane hidden">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker"><span class="cn">典 · 录</span> GOBERNANZA DOCUMENTAL &amp; DICCIONARIO 1:1</div>
+            <h1 class="page-title">Control Documental &amp; Diccionario</h1>
+          </div>
+        </div>
+        <h2 style="font-family:var(--font-display);font-size:24px;margin-bottom:10px;">REG_Control_Documentos</h2>
+        <div class="table-wrap" style="margin-bottom:24px;"><table class="gf-table" id="tblDocs"></table></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <h2 style="font-family:var(--font-display);font-size:24px;">SYS_Diccionario_Datos (<span id="dictTotalCount">0</span> campos)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="dictFilterSheet" class="gf-select" style="width:210px;"><option value="">Todas las pestañas</option></select>
+            <input id="dictSearch" class="gf-input" style="width:200px;" type="text" placeholder="Buscar campo o PK/FK..." />
+          </div>
+        </div>
+        <div class="table-wrap"><table class="gf-table" id="tblDict"></table></div>
+      </section>
+
+      <!-- ── MÓDULO 8: SEGURIDAD RBAC & AUDITORÍA ── -->
+      <section id="mod-seguridad" class="mod-pane hidden">
+        <div class="page-head">
+          <div>
+            <div class="page-kicker"><span class="cn">守 · 印</span> CONTROL DE ACCESOS RBAC &amp; BITÁCORA</div>
+            <h1 class="page-title">Seguridad &amp; Auditoría</h1>
+          </div>
+        </div>
+        <div class="alert alert-warn">
+          <strong>Nota de Seguridad SHA-256:</strong> Los hashes y sales nunca se envían al navegador. Para asignar o restablecer contraseñas usa el menú <strong>🖤 GarynFurf UCA &gt; 🔑 Asignar / Cambiar Contraseña</strong> dentro de tu Google Sheet.
+        </div>
+        <h2 style="font-family:var(--font-display);font-size:24px;margin-bottom:10px;">SYS_Control_Accesos (Sanitizado)</h2>
+        <div class="table-wrap" style="margin-bottom:24px;"><table class="gf-table" id="tblAccesos"></table></div>
+
+        <h2 style="font-family:var(--font-display);font-size:24px;margin-bottom:10px;">BIT_Auditoria_Accesos (Últimos 50 eventos)</h2>
+        <div class="table-wrap"><table class="gf-table" id="tblAuditoria"></table></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- SLIDE DRAWER (Master Map detalle) -->
+<aside id="procDrawer" class="drawer hidden">
+  <div id="procDrawerHead" style="padding:16px 18px;border-bottom:1px solid var(--ink-border);background:#191422;"></div>
+  <div id="procDrawerBody" style="flex:1;overflow-y:auto;padding:16px 18px;"></div>
+  <div style="padding:12px 16px;border-top:1px solid var(--ink-border);display:flex;gap:8px;">
+    <button id="drawerBtnSwim" class="btn btn-scarlett btn-sm" style="flex:1;">🟦 Swimlanes</button>
+    <button id="drawerBtnSim" class="btn btn-gold btn-sm" style="flex:1;">🔀 Simular Rutas</button>
+  </div>
+</aside>
+
+<!-- MODAL CRUD GENÉRICO (EXCLUSIVO ADMIN) -->
+<div id="crudModal" class="modal-backdrop hidden">
+  <div class="card modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3 id="crudTitle" style="font-family:var(--font-display);font-size:26px;">Registro</h3>
+      <button id="crudClose" class="btn btn-ghost btn-xs" type="button">✕</button>
+    </div>
+    <form id="crudForm">
+      <div id="crudFields"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button id="crudCancel" type="button" class="btn btn-ghost btn-sm">Cancelar</button>
+        <button id="crudSubmit" type="submit" class="btn btn-scarlett btn-sm">💾 Guardar en UCA</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toastBox" class="toast hidden"></div>
+
+<script src="config.js"></script>
+<script src="js/demo-fallback.js"></script>
+<script src="js/tower-procesos.js"></script>
+<script src="js/tower-app.js"></script>
+</body>
+</html>
